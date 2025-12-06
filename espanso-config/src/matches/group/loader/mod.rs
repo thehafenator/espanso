@@ -24,10 +24,12 @@ use thiserror::Error;
 use crate::error::NonFatalErrorSet;
 
 use self::yaml::YAMLImporter;
+use self::ahk::AHKImporter;
 
 use super::MatchGroup;
 
 pub mod yaml;
+pub mod ahk;
 
 trait Importer {
     fn is_supported(&self, extension: &str) -> bool;
@@ -35,7 +37,10 @@ trait Importer {
 }
 
 static IMPORTERS: LazyLock<Vec<Box<dyn Importer + Sync + Send>>> =
-    LazyLock::new(|| vec![Box::new(YAMLImporter::new())]);
+    LazyLock::new(|| vec![
+        Box::new(YAMLImporter::new()),
+        Box::new(AHKImporter::new()),
+    ]);
 
 pub fn load_match_group(path: &Path) -> Result<(MatchGroup, Option<NonFatalErrorSet>)> {
     if let Some(extension) = path.extension() {

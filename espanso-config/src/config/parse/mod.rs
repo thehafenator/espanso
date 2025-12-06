@@ -22,6 +22,7 @@ use std::{collections::BTreeMap, convert::TryInto, path::Path};
 use thiserror::Error;
 
 mod yaml;
+pub mod ahk;
 
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct ParsedConfig {

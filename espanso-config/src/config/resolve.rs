@@ -36,7 +36,11 @@ use std::path::PathBuf;
 use std::{collections::HashSet, path::Path};
 use thiserror::Error;
 
-const STANDARD_INCLUDES: &[&str] = &["../match/**/[!_]*.yml", "../match/**/[!_]*.yaml"];
+const STANDARD_INCLUDES: &[&str] = &[
+    "../match/**/[!_]*.yml", 
+    "../match/**/[!_]*.yaml",
+    "../match/**/[!_]*.ahk"
+];
 
 #[derive(Debug, Clone, Default)]
 pub struct ResolvedConfig {
